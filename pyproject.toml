@@ -1,0 +1,17 @@
+[project]
+name = "back-end"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.13.1",
+    "azure-ai-documentintelligence>=1.0.2",
+    "azure-core>=1.36.0",
+    "boto3>=1.40.59",
+    "botocore>=1.40.59",
+    "dotenv>=0.9.9",
+    "fastapi[all]>=0.120.0",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.1.1",
+]
