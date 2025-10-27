@@ -8,7 +8,6 @@ from services.azure import analyze_layout
 from utils import get_coordinates
 from services.s3 import s3_service
 
-logger = logging.getLogger(__name__)
 
 # --- Configuration ---
 PIXELIXE_KEY = os.getenv("PIXELIXE_KEY")
@@ -38,7 +37,6 @@ async def analyze_from_upload(file: UploadFile = File(...)):
             )
 
     except ClientError as e:
-        logger.error(f"S3 upload failed for original file: {e}")
         raise HTTPException(
             status_code=500, detail="Internal Server Error: Storage operation failed."
         )
@@ -88,16 +86,11 @@ async def analyze_from_upload(file: UploadFile = File(...)):
         }
 
     except httpx.HTTPStatusError as e:
-        logger.error(
-            f"Error from Pixelixe API: {e.response.status_code} - {e.response.text}"
-        )
+
         raise HTTPException(
             status_code=502, detail=f"Bad Gateway: The image cropping service failed."
         )
     except Exception as e:
         # This catches errors from the Azure service or other unexpected issues
-        logger.error(
-            f"An unexpected error occurred during analysis or cropping: {e}",
-            exc_info=True,
-        )
+
         raise HTTPException(status_code=500, detail=f"Internal Server Error: {str(e)}")
